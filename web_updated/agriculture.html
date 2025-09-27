@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agriculture Types - Food Security in Jordan</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* Additional styles for agriculture page - FIXED FOR DARK MODE */
+        .type-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background: var(--card-bg);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            color: var(--text-color);
+        }
+        
+        .type-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .type-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--primary-color);
+        }
+        
+        .type-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            text-align: center;
+            color: var(--primary-color);
+        }
+        
+        .type-info {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .type-info h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .type-info p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        
+        .type-info ul {
+            margin: 15px 0;
+            padding-left: 20px;
+        }
+        
+        .type-info li {
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+        
+        .type-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            font-size: 0.85rem;
+            color: var(--text-color);
+            border-top: 1px solid var(--border-color);
+            padding-top: 15px;
+        }
+        
+        .agriculture-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .region-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .region-card {
+            background-color: var(--card-bg);
+            padding: 25px 20px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: transform 0.3s ease;
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+        }
+        
+        .region-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .region-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .stats-section {
+            margin: 40px 0;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .stat-card {
+            background-color: var(--card-bg);
+            padding: 25px 20px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: transform 0.3s ease;
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-value {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin: 10px 0;
+        }
+        
+        .stat-label {
+            color: var(--text-color);
+            font-size: 0.95rem;
+        }
+        
+        .gallery-section {
+            margin: 60px 0;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .gallery-item {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.03);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .charts-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .chart-wrapper {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .small-chart-container {
+            max-width: 300px;
+            margin: 0 auto;
+        }
+        
+        .page-header {
+    padding: 100px 0 50px;
+    text-align: center;
+    background: linear-gradient(rgba(255,255,255,0.9), rgba(255,255,255,0.9)), url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+    background-size: cover;
+    background-position: center;
+    margin-bottom: 30px;
+}
+
+.page-header h1 {
+    color: #2e7d32; /* Green color */
+    margin-bottom: 20px;
+    font-size: 2.8rem;
+    font-weight: 700;
+}
+
+.page-header p {
+    color: #388e3c; /* Slightly lighter green */
+    font-size: 1.2rem;
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+.content-section, .info-section {
+    padding: 60px 0;
+}
+
+/* Additional styling for section headers */
+.section-header {
+    color: #2e7d32;
+    border-left: 4px solid #2e7d32;
+    padding-left: 15px;
+    margin: 30px 0 20px;
+}
+        
+        .content-section, .info-section {
+            padding: 60px 0;
+        }
+        
+        .content-section {
+            background-color: var(--bg-color);
+        }
+        
+        .info-section {
+            background-color: var(--card-bg);
+        }
+        
+        .chart-section {
+            padding: 60px 0;
+            background-color: var(--bg-color);
+        }
+        
+        @media (max-width: 768px) {
+            .agriculture-types {
+                grid-template-columns: 1fr;
+            }
+            
+            .charts-row {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress-container">
+        <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html">
+                    <img src="assets/logo2_processed.png" alt="Nabat Jordan" class="logo-image">
+                </a>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link ">Home</a>
+                <a href="agriculture.html" class="nav-link active">Agriculture Types</a>
+                <a href="irrigation.html" class="nav-link">Irrigation Systems</a>
+                <a href="crops.html" class="nav-link ">Crops</a>
+                <a href="plants.html" class="nav-link">Plants</a>
+                <a href="vertical-farming.html" class="nav-link">Vertical Farming</a>
+                <a href="diseases.html" class="nav-link  ">Plant Diseases</a>
+                <a href="about.html" class="nav-link">About US</a>
+                <button class="theme-toggle" id="themeToggle">🌓</button>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <section class="page-header">
+            <div class="container">
+                <h1>Types of Agriculture in Jordan</h1>
+                <p>Explore the diverse agricultural practices used across Jordan's varied landscapes.</p>
+            </div>
+        </section>
+
+        <!-- Quick Stats Section -->
+        <section class="stats-section">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-tractor" style="font-size: 2rem; color: var(--primary-color);"></i>
+                        <div class="stat-value">85%</div>
+                        <div class="stat-label">Of Jordan's Agriculture is Small-Scale</div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-tint" style="font-size: 2rem; color: var(--primary-color);"></i>
+                        <div class="stat-value">50%</div>
+                        <div class="stat-label">Water Savings with Modern Techniques</div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-seedling" style="font-size: 2rem; color: var(--primary-color);"></i>
+                        <div class="stat-value">30%</div>
+                        <div class="stat-label">Increase in Yield with Greenhouses</div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-chart-line" style="font-size: 2rem; color: var(--primary-color);"></i>
+                        <div class="stat-value">15%</div>
+                        <div class="stat-label">Annual Growth in Organic Farming</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="container">
+                <div class="agriculture-types">
+                    <div class="type-card">
+                        <img src="assets/rain.jpg" alt="Rainfed agriculture in Jordan">
+                        <div class="type-info">
+                            <div class="type-icon">
+                                <i class="fas fa-cloud-rain"></i>
+                            </div>
+                            <h3>Rainfed Agriculture</h3>
+                            <p>Relies entirely on natural rainfall for crop production. This traditional method is common in northern regions where precipitation is more reliable.</p>
+                            <ul>
+                                <li>Primarily used for cereals like wheat and barley</li>
+                                <li>Common in the highlands of northern Jordan</li>
+                                <li>Highly dependent on seasonal rainfall patterns</li>
+                                <li>Covers approximately 45% of agricultural land</li>
+                            </ul>
+                            <div class="type-stats">
+                                <span><i class="fas fa-map"></i> 45% Land</span>
+                                <span><i class="fas fa-chart-line"></i> Medium Productivity</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="type-card">
+                        <img src="assets/Irrigation.jpg" alt="Irrigation systems in Jordan">
+                        <div class="type-info">
+                            <div class="type-icon">
+                                <i class="fas fa-tint"></i>
+                            </div>
+                            <h3>Irrigated Agriculture</h3>
+                            <p>Uses supplemental water from various sources to support crop growth, essential in Jordan's arid climate.</p>
+                            <ul>
+                                <li>Supported by groundwater and modern irrigation systems</li>
+                                <li>Concentrated in the Jordan Valley</li>
+                                <li>Enables year-round production of high-value crops</li>
+                                <li>Accounts for about 40% of agricultural land</li>
+                            </ul>
+                            <div class="type-stats">
+                                <span><i class="fas fa-map"></i> 40% Land</span>
+                                <span><i class="fas fa-chart-line"></i> High Productivity</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="type-card">
+                        <img src="assets/greenhouse.jpg" alt="Greenhouse farming in Jordan">
+                        <div class="type-info">
+                            <div class="type-icon">
+                                <i class="fas fa-seedling"></i>
+                            </div>
+                            <h3>Greenhouse Farming</h3>
+                            <p>Controlled environment agriculture that protects crops from extreme weather and optimizes growing conditions.</p>
+                            <ul>
+                                <li>Ideal for vegetables, herbs, and flowers</li>
+                                <li>Reduces water consumption by up to 70%</li>
+                                <li>Extends growing seasons significantly</li>
+                                <li>Represents approximately 15% of agricultural land</li>
+                            </ul>
+                            <div class="type-stats">
+                                <span><i class="fas fa-map"></i> 15% Land</span>
+                                <span><i class="fas fa-chart-line"></i> Very High Productivity</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="chart-section">
+            <div class="container">
+                <h2>Agricultural Land Distribution</h2>
+                <div class="charts-row">
+                    <div class="chart-wrapper">
+                        <div class="chart-container">
+                            <canvas id="agricultureChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-wrapper">
+                        <div class="chart-container small-chart-container">
+                            <canvas id="productivityChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="info-section">
+            <div class="container">
+                <h2>Regional Distribution</h2>
+                <div class="region-grid">
+                    <div class="region-card">
+                        <i class="fas fa-mountain" style="font-size: 2rem; color: var(--primary-color); margin-bottom: 15px;"></i>
+                        <h3>Northern Highlands</h3>
+                        <p>Dominant in rainfed agriculture with olive groves and field crops. Average rainfall: 300-600mm/year.</p>
+                    </div>
+                    <div class="region-card">
+                        <i class="fas fa-water" style="font-size: 2rem; color: var(--primary-color); margin-bottom: 15px;"></i>
+                        <h3>Jordan Valley</h3>
+                        <p>Center of irrigated agriculture with intensive vegetable production. Lowest elevation: -400m below sea level.</p>
+                    </div>
+                    <div class="region-card">
+                        <i class="fas fa-industry" style="font-size: 2rem; color: var(--primary-color); margin-bottom: 15px;"></i>
+                        <h3>Central Plateau</h3>
+                        <p>Mixed farming with increasing greenhouse development. Major urban centers and markets.</p>
+                    </div>
+                    <div class="region-card">
+                        <i class="fas fa-sun" style="font-size: 2rem; color: var(--primary-color); margin-bottom: 15px;"></i>
+                        <h3>Southern Desert</h3>
+                        <p>Limited agriculture focused on drought-resistant crops. Rainfall: less than 100mm/year.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Nabat Jordan</h3>
+                    <p>Advancing agricultural innovation and food security in Jordan through research, education, and sustainable practices.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="agriculture.html">Agriculture Types</a></li>
+                        <li><a href="irrigation.html">Irrigation Systems</a></li>
+                        <li><a href="crops.html">Crops</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="plants.html">Plants</a></li>
+                        <li><a href="vertical-farming.html">Vertical Farming</a></li>
+                        <li><a href="diseases.html">Plant Diseases</a></li>
+                        <li><a href="#">Research Papers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Us</h4>
+                    <p>Email: info@nabat.jo</p>
+                    <p>Phone: +962 6 123 4567</p>
+                    <p>Address: Amman, Jordan</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Nabat Jordan. All rights reserved. | Promoting Sustainable Agriculture</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize charts
+        document.addEventListener('DOMContentLoaded', function() {
+            // Agriculture Land Distribution Chart
+            const agricultureCtx = document.getElementById('agricultureChart').getContext('2d');
+            const agricultureChart = new Chart(agricultureCtx, {
+                type: 'pie',
+                data: {
+                    labels: ['Rainfed Agriculture', 'Irrigated Agriculture', 'Greenhouses'],
+                    datasets: [{
+                        data: [45, 40, 15],
+                        backgroundColor: [
+                            'rgba(76, 175, 80, 0.7)',
+                            'rgba(33, 150, 243, 0.7)',
+                            'rgba(255, 152, 0, 0.7)'
+                        ],
+                        borderColor: [
+                            'rgba(76, 175, 80, 1)',
+                            'rgba(33, 150, 243, 1)',
+                            'rgba(255, 152, 0, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Agricultural Land Distribution in Jordan'
+                        },
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+
+            // Productivity Chart
+            const productivityCtx = document.getElementById('productivityChart').getContext('2d');
+            const productivityChart = new Chart(productivityCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Rainfed', 'Irrigated', 'Greenhouses'],
+                    datasets: [{
+                        label: 'Productivity Index',
+                        data: [60, 85, 95],
+                        backgroundColor: 'rgba(76, 175, 80, 0.7)',
+                        borderColor: 'rgba(76, 175, 80, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Productivity by Agriculture Type'
+                        },
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            title: {
+                                display: true,
+                                text: 'Productivity Index'
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+    <script src="js/main.js"></script>
+    <script src="js/charts.js"></script>
+    <script type="text/javascript">window.$crisp=[];window.CRISP_WEBSITE_ID="a7f5a30d-a7a5-474a-a213-ec8379b4a236";(function(){d=document;s=d.createElement("script");s.src="https://client.crisp.chat/l.js";s.async=1;d.getElementsByTagName("head")[0].appendChild(s);})();</script>
+</body>
+</html>

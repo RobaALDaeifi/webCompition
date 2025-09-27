@@ -1,0 +1,373 @@
+
+@media (max-width: 992px) {
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+    
+    .carousel-caption h1 {
+        font-size: 2.5rem;
+    }
+    
+    .carousel-caption p {
+        font-size: 1.1rem;
+    }
+    
+    .stats-grid, 
+    .links-grid, 
+    .cards-grid, 
+    .footer-content,
+    .agriculture-types,
+    .irrigation-systems,
+    .plants-grid,
+    .diseases-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .crops-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    }
+}
+
+/* Responsive Styles for Mobile Devices */
+@media (max-width: 768px) {
+    .hamburger {
+        display: flex;
+    }
+    
+    .nav-menu {
+        position: fixed;
+        left: -100%;
+        top: 70px;
+        flex-direction: column;
+        background-color: var(--bg-color);
+        width: 100%;
+        text-align: center;
+        transition: 0.3s;
+        box-shadow: 0 10px 27px rgba(0,0,0,0.05);
+        padding: 20px 0;
+        gap: 0;
+        z-index: 998;
+    }
+    
+    .nav-menu.active {
+        left: 0;
+    }
+    
+    .nav-link {
+        display: block;
+        padding: 15px;
+        width: 100%;
+        margin: 5px 0;
+    }
+    
+    .theme-toggle {
+        margin-top: 15px;
+        align-self: center;
+    }
+    
+    .hero {
+        padding: 80px 0;
+    }
+    
+    .hero h1 {
+        font-size: 2rem;
+    }
+    
+    .carousel-item {
+        height: 400px;
+    }
+    
+    .carousel-caption {
+        bottom: 20px;
+        left: 5%;
+        right: 5%;
+        padding: 15px;
+    }
+    
+    .carousel-caption h1 {
+        font-size: 2rem;
+    }
+    
+    .carousel-caption p {
+        font-size: 1rem;
+    }
+    
+    .stats-grid, 
+    .links-grid, 
+    .cards-grid, 
+    .footer-content,
+    .agriculture-types,
+    .irrigation-systems,
+    .plants-grid,
+    .diseases-grid,
+    .management-grid,
+    .benefits-grid,
+    .case-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .crops-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .filter-controls {
+        flex-direction: column;
+    }
+    
+    .chart-container {
+        padding: 15px;
+        height: 300px;
+    }
+    
+    .stats-section,
+    .chart-section,
+    .quick-links {
+        padding: 60px 0;
+    }
+    
+    .page-header {
+        padding: 80px 0 30px;
+    }
+    
+    .stats-section h2,
+    .chart-section h2,
+    .quick-links h2,
+    .page-header h1 {
+        font-size: 2rem;
+        margin-bottom: 30px;
+    }
+    
+    .stat-card h3 {
+        font-size: 2.5rem;
+    }
+    
+    .footer-content {
+        gap: 30px;
+    }
+    
+    /* Agriculture page responsive */
+    .agriculture-types,
+    .irrigation-systems {
+        gap: 20px;
+        margin-top: 30px;
+    }
+    
+    .type-card,
+    .system-card {
+        padding: 20px;
+    }
+    
+    /* Plants page responsive */
+    .plants-grid {
+        gap: 20px;
+        margin-top: 30px;
+    }
+    
+    /* Diseases page responsive */
+    .diseases-grid {
+        gap: 20px;
+        margin-top: 30px;
+    }
+    
+    .disease-card {
+        padding: 20px;
+    }
+}
+
+/* Responsive Styles for Small Mobile Devices */
+@media (max-width: 576px) {
+    .container {
+        padding: 0 15px;
+    }
+    
+    .nav-container {
+        padding: 0 15px;
+    }
+    
+    .nav-logo a {
+        font-size: 1.5rem;
+    }
+    
+    .hero h1 {
+        font-size: 1.8rem;
+    }
+    
+    .carousel-caption h1 {
+        font-size: 1.8rem;
+    }
+    
+    .stats-section h2, 
+    .chart-section h2, 
+    .quick-links h2,
+    .page-header h1 {
+        font-size: 1.8rem;
+    }
+    
+    .stat-card {
+        padding: 30px 15px;
+    }
+    
+    .stat-card h3 {
+        font-size: 2rem;
+    }
+    
+    .link-card,
+    .card-body {
+        padding: 20px;
+    }
+    
+    .footer {
+        padding: 30px 0 15px;
+    }
+    
+    .footer-section h3 {
+        font-size: 1.3rem;
+    }
+    
+    /* Adjust grid gaps for very small screens */
+    .stats-grid,
+    .links-grid,
+    .cards-grid,
+    .crops-grid,
+    .plants-grid,
+    .agriculture-types,
+    .irrigation-systems,
+    .diseases-grid {
+        gap: 20px;
+    }
+    
+    /* Page specific adjustments */
+    .type-card ul,
+    .system-details ul,
+    .case-card ul,
+    .prevention ul,
+    .management-card ul {
+        margin-left: 15px;
+    }
+    
+    .type-card li,
+    .case-card li {
+        padding-left: 15px;
+    }
+}
+
+/* Additional responsive adjustments for very small screens */
+@media (max-width: 400px) {
+    .hero {
+        padding: 60px 0;
+    }
+    
+    .hero h1 {
+        font-size: 1.6rem;
+    }
+    
+    .hero p {
+        font-size: 1rem;
+    }
+    
+    .stats-section,
+    .chart-section,
+    .quick-links {
+        padding: 40px 0;
+    }
+    
+    .page-header {
+        padding: 60px 0 20px;
+    }
+    
+    .stats-section h2,
+    .chart-section h2,
+    .quick-links h2,
+    .page-header h1 {
+        font-size: 1.6rem;
+        margin-bottom: 20px;
+    }
+    
+    .stat-card {
+        padding: 20px 10px;
+    }
+    
+    .stat-card h3 {
+        font-size: 1.8rem;
+    }
+    
+    .link-card,
+    .card-body,
+    .type-card,
+    .system-card,
+    .disease-card {
+        padding: 15px;
+    }
+}
+/* Responsive Design for Main Content */
+@media (max-width: 768px) {
+    .page-header h1 {
+        font-size: 2rem;
+    }
+    
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+    
+    .stat-card {
+        padding: 20px 15px;
+    }
+    
+    .stat-value {
+        font-size: 1.8rem;
+    }
+    
+    .filter-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    #searchInput {
+        min-width: auto;
+    }
+    
+    .crops-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .charts-row {
+        flex-direction: column;
+    }
+    
+    .chart-wrapper {
+        min-width: 100%;
+    }
+    
+    .small-chart-container {
+        max-width: 100%;
+    }
+    
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .page-header {
+        padding: 30px 0;
+    }
+    
+    .page-header h1 {
+        font-size: 1.8rem;
+    }
+    
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .chart-container {
+        padding: 15px;
+    }
+}

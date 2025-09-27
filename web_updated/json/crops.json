@@ -1,0 +1,52 @@
+[
+  {
+    "id": 1,
+    "name": "Olives",
+    "type": "fruit",
+    "rarity": "common",
+    "image": "assets/olives.jpg",
+    "description": "A staple crop in Jordan, olives are primarily grown for oil production and table consumption.",
+    "season": "Autumn",
+    "production": "High"
+  },
+  {
+    "id": 2,
+    "name": "Tomatoes",
+    "type": "vegetable",
+    "rarity": "common",
+    "image": "assets/tom.jpg",
+    "description": "Widely cultivated across Jordan, tomatoes are a key ingredient in many traditional dishes.",
+    "season": "Summer",
+    "production": "High"
+  },
+  {
+    "id": 3,
+    "name": "Wheat",
+    "type": "cereal",
+    "rarity": "common",
+    "image": "assets/whe.jpg",
+    "description": "A fundamental cereal crop providing the basis for bread, a dietary staple in Jordan.",
+    "season": "Spring",
+    "production": "Medium"
+  },
+  {
+    "id": 4,
+    "name": "Za'atar",
+    "type": "herb",
+    "rarity": "common",
+    "image": "assets/zaatar.jpg",
+    "description": "A popular herb mixture used in Jordanian cuisine, often containing thyme, sumac, and sesame seeds.",
+    "season": "Year-round",
+    "production": "Medium"
+  },
+  {
+    "id": 5,
+    "name": "Jordanian Almonds",
+    "type": "fruit",
+    "rarity": "rare",
+    "image": "assets/almonds.jpg",
+    "description": "A special variety of almonds native to specific regions of Jordan, known for their unique flavor.",
+    "season": "Late Summer",
+    "production": "Low"
+  }
+]

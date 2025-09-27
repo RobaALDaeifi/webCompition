@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vertical Farming - Food Security in Jordan</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+   
+</head>
+<body>
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress-container">
+        <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+    </div>
+
+  <nav class="navbar">
+    <div class="nav-container">
+        <div class="nav-logo">
+            <a href="index.html">
+                <img src="assets/logo2_processed.png" alt="Nabat Jordan" class="logo-image">
+            </a>
+        </div>
+        <div class="nav-menu" id="navMenu">
+            <a href="index.html" class="nav-link ">Home</a>
+            <a href="agriculture.html" class="nav-link">Agriculture Types</a>
+            <a href="irrigation.html" class="nav-link">Irrigation Systems</a>
+            <a href="crops.html" class="nav-link ">Crops</a>
+            <a href="plants.html" class="nav-link">Plants</a>
+            <a href="vertical-farming.html" class="nav-link active">Vertical Farming</a>
+            <a href="diseases.html" class="nav-link  ">Plant Diseases</a>
+            <a href="about.html" class="nav-link">About US</a>
+            <button class="theme-toggle" id="themeToggle">🌓</button>
+        </div>
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+</nav>
+
+<style>
+    /* Additional CSS for the logo image */
+    .logo-image {
+        height: 85px; /* Adjust based on your logo dimensions */
+        width: auto;
+        max-width: 150px; /* Prevent logo from being too wide */
+        transition: transform 0.3s ease;
+    }
+    
+    .logo-image:hover {
+        transform: scale(1.05);
+    }
+    
+    /* Ensure proper alignment in the navbar */
+    .nav-logo a {
+        display: flex;
+        align-items: center;
+        height: 100%;
+    }
+    .page-header {
+    padding: 100px 0 50px;
+    text-align: center;
+    background: linear-gradient(rgba(255,255,255,0.9), rgba(255,255,255,0.9)), url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+    background-size: cover;
+    background-position: center;
+    margin-bottom: 30px;
+}
+
+.page-header h1 {
+    color: #2e7d32; /* Green color */
+    margin-bottom: 20px;
+    font-size: 2.8rem;
+    font-weight: 700;
+}
+
+.page-header p {
+    color: #388e3c; /* Slightly lighter green */
+    font-size: 1.2rem;
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+.content-section, .info-section {
+    padding: 60px 0;
+}
+
+/* Additional styling for section headers */
+.section-header {
+    color: #2e7d32;
+    border-left: 4px solid #2e7d32;
+    padding-left: 15px;
+    margin: 30px 0 20px;
+}
+    /* Mobile responsiveness */
+    @media (max-width: 768px) {
+        .logo-image {
+            height: 35px; /* Slightly smaller on mobile */
+            max-width: 130px;
+        }
+    }
+</style>
+    <!-- Main Content -->
+    <main class="main-content">
+        <section class="page-header">
+            <div class="container">
+                <h1>Vertical Farming in Jordan</h1>
+                <p>Innovative solutions for sustainable agriculture in limited spaces.</p>
+            </div>
+        </section>
+
+    
+        <section class="stats-section">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-tint" style="font-size: 2rem; color: #4CAF50;"></i>
+                        <div class="stat-value">95%</div>
+                        <div class="stat-label">Water Savings Compared to Traditional Farming</div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-seedling" style="font-size: 2rem; color: #4CAF50;"></i>
+                        <div class="stat-value">10x</div>
+                        <div class="stat-label">Higher Yield per Square Meter</div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-calendar" style="font-size: 2rem; color: #4CAF50;"></i>
+                        <div class="stat-value">365</div>
+                        <div class="stat-label">Days of Year-Round Production</div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-chart-line" style="font-size: 2rem; color: #4CAF50;"></i>
+                        <div class="stat-value">40%</div>
+                        <div class="stat-label">Annual Growth in Vertical Farms</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="container">
+                <div class="intro-vertical">
+                    <p>Vertical farming is gaining traction in Jordan as an innovative approach to address limited arable land and water scarcity. This method involves growing crops in vertically stacked layers, often in controlled environments, maximizing production in urban settings.</p>
+                </div>
+
+                <div class="benefits-section">
+                    <h2>Key Benefits</h2>
+                    <div class="benefits-grid">
+                        <div class="benefit-card">
+                            <img src="https://images.unsplash.com/photo-1559028012-481c04fa702d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Water Efficiency">
+                            <div class="card-content">
+                             
+                                <h3>Water Efficiency</h3>
+                                <p>Uses up to 95% less water than traditional agriculture through recirculation systems and precise delivery.</p>
+                            </div>
+                        </div>
+                        <div class="benefit-card">
+                            <img src="assets/higherYeilds.png" alt="Higher Yields">
+                            <div class="card-content">
+                              
+                                <h3>Higher Yields</h3>
+                                <p>Year-round production with multiple harvest cycles in the same footprint, increasing output significantly.</p>
+                            </div>
+                        </div>
+                        <div class="benefit-card">
+                            <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Controlled Environment">
+                            <div class="card-content">
+                               
+                                <h3>Controlled Environment</h3>
+                                <p>Optimal growing conditions regardless of external weather patterns, ensuring consistent quality.</p>
+                            </div>
+                        </div>
+                        <div class="benefit-card">
+                            <img src="assets/pestcidie.png" alt="Pesticide-Free">
+                            <div class="card-content">
+                               
+                                <h3>Pesticide-Free</h3>
+                                <p>Reduced need for pesticides in controlled indoor environments, producing healthier food.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="chart-section">
+            <div class="container">
+                <h2>Vertical Farming Adoption in Jordan (2018-2023)</h2>
+                <div class="chart-container">
+                    <canvas id="verticalFarmingChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section class="crops-section">
+            <div class="container">
+                <h2>Suitable Crops for Vertical Farming</h2>
+                <div class="crops-grid">
+                    <div class="crop-card">
+                        <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Leafy Greens">
+                        <div class="card-content">
+                            <div class="crop-icon">
+                                <i class="fas fa-leaf"></i>
+                            </div>
+                            <h3>Leafy Greens</h3>
+                            <p>Lettuce, spinach, kale, and herbs thrive in vertical systems with their compact growth habits.</p>
+                            <ul>
+                                <li>Fast growth cycles</li>
+                                <li>High market demand</li>
+                                <li>Adaptable to hydroponics</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="crop-card">
+                        <img src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Microgreens">
+                        <div class="card-content">
+                            <div class="crop-icon">
+                                <i class="fas fa-seedling"></i>
+                            </div>
+                            <h3>Microgreens</h3>
+                            <p>High-value crops with quick growth cycles, perfect for vertical farming systems.</p>
+                            <ul>
+                                <li>Harvested in 1-3 weeks</li>
+                                <li>High nutritional value</li>
+                                <li>Premium market prices</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="crop-card">
+                        <img src="https://images.unsplash.com/photo-1464965911861-746a04b4bca6?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Strawberries">
+                        <div class="card-content">
+                            <div class="crop-icon">
+                                <i class="fas fa-apple-alt"></i>
+                            </div>
+                            <h3>Strawberries</h3>
+                            <p>Well-suited for vertical towers with proper lighting and nutrient delivery systems.</p>
+                            <ul>
+                                <li>Continuous harvesting</li>
+                                <li>High yield per plant</li>
+                                <li>Popular consumer choice</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="crop-card">
+                        <img src="assets/medical.png" alt="Medicinal Plants">
+                        <div class="card-content">
+                            <div class="crop-icon">
+                                <i class="fas fa-capsules"></i>
+                            </div>
+                            <h3>Medicinal Plants</h3>
+                            <p>Consistent quality control for pharmaceutical use with optimized growing conditions.</p>
+                            <ul>
+                                <li>Standardized active compounds</li>
+                                <li>Year-round availability</li>
+                                <li>Controlled environment</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="case-studies">
+            <div class="container">
+                <h2>Jordanian Vertical Farming Initiatives</h2>
+                <div class="case-grid">
+                    <div class="case-card">
+                        <img src="https://images.unsplash.com/photo-1560493676-04071c5f467b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Amman Urban Farm">
+                        <div class="card-content">
+                            <h3>Amman Urban Farm</h3>
+                            <p>Rooftop vertical farm supplying fresh produce to local restaurants and communities.</p>
+                            <ul>
+                                <li>Produces 2 tons of leafy greens annually</li>
+                                <li>Uses 90% less water than conventional farming</li>
+                                <li>Creates 15 local jobs in urban areas</li>
+                                <li>Reduces food transportation emissions</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="case-card">
+                        <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Jordan Valley Hydroponics">
+                        <div class="card-content">
+                            <h3>Jordan Valley Hydroponics</h3>
+                            <p>Commercial-scale vertical farming operation serving national markets.</p>
+                            <ul>
+                                <li>Supplies supermarkets across the country</li>
+                                <li>Implements advanced LED lighting systems</li>
+                                <li>Year-round tomato and herb production</li>
+                                <li>Trains local farmers in new techniques</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="case-card">
+                        <img src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="University Research">
+                        <div class="card-content">
+                            <h3>University Research Projects</h3>
+                            <p>Academic institutions exploring cutting-edge vertical farming technologies.</p>
+                            <ul>
+                                <li>Developing drought-resistant crop varieties</li>
+                                <li>Testing energy-efficient growing systems</li>
+                                <li>Training the next generation of agricultural innovators</li>
+                                <li>Collaborating with international research centers</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <h3>
+
+        </h3>
+        <section class="future-section">
+            <div class="container">
+                <h2>Future Prospects</h2>
+                <div class="future-content">
+                    <p>With continued investment and research, vertical farming has the potential to significantly contribute to Jordan's food security goals. Key areas for development include:</p>
+                    <div class="prospects-grid">
+                        <div class="prospect-card">
+                            <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Technology Integration">
+                            <div class="card-content">
+                                <div class="prospect-icon">
+                                    <i class="fas fa-robot"></i>
+                                </div>
+                                <h3>Technology Integration</h3>
+                                <p>AI and IoT for optimized growing conditions and automated monitoring systems.</p>
+                            </div>
+                        </div>
+                        <div class="prospect-card">
+                            <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Renewable Energy">
+                            <div class="card-content">
+                                <div class="prospect-icon">
+                                    <i class="fas fa-solar-panel"></i>
+                                </div>
+                                <h3>Renewable Energy</h3>
+                                <p>Solar-powered vertical farms to reduce operational costs and environmental impact.</p>
+                            </div>
+                        </div>
+                        <div class="prospect-card">
+                            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Urban Planning">
+                            <div class="card-content">
+                                <div class="prospect-icon">
+                                    <i class="fas fa-city"></i>
+                                </div>
+                                <h3>Urban Planning</h3>
+                                <p>Incorporating vertical farms into building designs for sustainable cities.</p>
+                            </div>
+                        </div>
+                       <h2>
+
+                       </h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Nabat Jordan</h3>
+                    <p>Advancing agricultural innovation and food security in Jordan through research, education, and sustainable practices.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="agriculture.html">Agriculture Types</a></li>
+                        <li><a href="irrigation.html">Irrigation Systems</a></li>
+                        <li><a href="crops.html">Crops</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="plants.html">Plants</a></li>
+                        <li><a href="vertical-farming.html">Vertical Farming</a></li>
+                        <li><a href="diseases.html">Plant Diseases</a></li>
+                        <li><a href="#">Research Papers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Us</h4>
+                    <p>Email: info@nabat.jo</p>
+                    <p>Phone: +962 6 123 4567</p>
+                    <p>Address: Amman, Jordan</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Nabat Jordan. All rights reserved. | Promoting Sustainable Agriculture</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize chart
+        document.addEventListener('DOMContentLoaded', function() {
+            const verticalCtx = document.getElementById('verticalFarmingChart').getContext('2d');
+            const verticalChart = new Chart(verticalCtx, {
+                type: 'line',
+                data: {
+                    labels: ['2018', '2019', '2020', '2021', '2022', '2023'],
+                    datasets: [{
+                        label: 'Number of Vertical Farms',
+                        data: [5, 12, 25, 40, 65, 95],
+                        borderColor: 'rgba(76, 175, 80, 1)',
+                        backgroundColor: 'rgba(76, 175, 80, 0.1)',
+                        borderWidth: 2,
+                        fill: true,
+                        tension: 0.3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Growth of Vertical Farming in Jordan (2018-2023)'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Number of Farms'
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+     <script src="js/main.js"></script>
+    <script src="js/charts.js"></script>
+    <script type="text/javascript">window.$crisp=[];window.CRISP_WEBSITE_ID="a7f5a30d-a7a5-474a-a213-ec8379b4a236";(function(){d=document;s=d.createElement("script");s.src="https://client.crisp.chat/l.js";s.async=1;d.getElementsByTagName("head")[0].appendChild(s);})();</script>
+</body>
+</html>

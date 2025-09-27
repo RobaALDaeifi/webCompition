@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nabat Jordan - Food Security</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Variables for Theme */
+        :root {
+            --primary-color: #009975;
+            --secondary-color: #58B368;
+            --accent-color: #D9D872;
+            --dark-color: #454D66;
+            --light-color: #f8f9fa;
+            --text-color: #333;
+            --bg-color: #fff;
+            --card-bg: #f8f9fa;
+            --border-color: #e0e0e0;
+            --shadow: 0 2px 10px rgba(0,0,0,0.1);
+            --header-bg: #fff;
+            --footer-bg: #454D66;
+            --footer-text: #fff;
+        }
+
+        [data-theme="dark"] {
+            --text-color: #f0f0f0;
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --border-color: #333;
+            --shadow: 0 2px 10px rgba(0,0,0,0.3);
+            --header-bg: #1a1a1a;
+            --footer-bg: #0d0d0d;
+            --footer-text: #ccc;
+        }
+
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Scroll Progress Bar */
+        .scroll-progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: transparent;
+            z-index: 1000;
+        }
+
+        .scroll-progress-bar {
+            height: 100%;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            width: 0%;
+            transition: width 0.1s;
+        }
+
+        /* Navigation */
+        .navbar {
+            background-color: var(--header-bg);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .nav-logo a {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .nav-link {
+            color: var(--text-color);
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            transition: all 0.3s;
+            font-weight: 500;
+            position: relative;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            transition: background 0.3s;
+            color: var(--text-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .theme-toggle:hover {
+            background-color: var(--border-color);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background-color: var(--text-color);
+            margin: 3px 0;
+            transition: 0.3s;
+            border-radius: 2px;
+        }
+
+        /* Active hamburger animation */
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(-45deg) translate(-5px, 6px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(45deg) translate(-5px, -6px);
+        }
+
+        /* Logo Image */
+        .logo-image {
+            height: 85px;
+            width: auto;
+            max-width: 150px;
+            transition: transform 0.3s ease;
+        }
+        
+        .logo-image:hover {
+            transform: scale(1.05);
+        }
+        
+        .nav-logo a {
+            display: flex;
+            align-items: center;
+            height: 100%;
+        }
+        
+        @media (max-width: 768px) {
+            .logo-image {
+                height: 35px;
+                max-width: 130px;
+            }
+        }
+
+        /* Splash Screen Styles */
+        #splash-screen {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(135deg, #009975 0%, #58B368 100%);
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            z-index: 9999;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+        .splash-logo {
+            width: 200px; height: 200px;
+            margin-bottom: 30px;
+            animation: pulse 2s infinite, rotate 4s linear infinite;
+        }
+        .splash-logo i { font-size: 150px; color: white; }
+        .splash-text {
+            color: white; font-size: 2rem; font-weight: bold;
+            margin-bottom: 20px; text-align: center;
+            animation: fadeIn 2s ease;
+        }
+        .splash-subtext {
+            color: rgba(255,255,255,0.8); font-size: 1.2rem;
+            text-align: center; max-width: 500px;
+            margin-bottom: 40px; animation: fadeIn 2.5s ease;
+        }
+        .loading-bar {
+            width: 200px; height: 4px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 2px; overflow: hidden;
+        }
+        .loading-progress {
+            height: 100%; width: 0%;
+            background: white; border-radius: 2px;
+            animation: loading 3s ease-in-out;
+        }
+        @keyframes pulse { 0%{transform:scale(1);}50%{transform:scale(1.05);}100%{transform:scale(1);} }
+        @keyframes rotate { 0%{transform:rotate(0);}100%{transform:rotate(360deg);} }
+        @keyframes fadeIn { 0%{opacity:0;transform:translateY(20px);}100%{opacity:1;transform:translateY(0);} }
+        @keyframes loading { 0%{width:0;}100%{width:100%;} }
+        .main-content { opacity: 0; transition: opacity 0.8s ease; }
+        .main-content.loaded { opacity: 1; }
+
+        /* Carousel Styles */
+        .carousel-section {
+            padding: 0;
+        }
+
+        .carousel {
+            max-height: 600px;
+            overflow: hidden;
+        }
+
+        .carousel-item {
+            height: 600px;
+        }
+
+        .carousel-item img {
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+        }
+
+        .carousel-caption {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 30px;
+            border-radius: 8px;
+            bottom: 80px;
+            left: 10%;
+            right: 10%;
+        }
+
+        .carousel-caption h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .carousel-caption p {
+            font-size: 1.3rem;
+            margin-bottom: 0;
+            line-height: 1.6;
+        }
+
+        /* Hero section after carousel */
+        .hero-after-carousel {
+            padding: 60px 0;
+            text-align: center;
+            background-color: var(--card-bg);
+        }
+
+        .hero-after-carousel h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-size: 2.5rem;
+        }
+
+        .hero-after-carousel p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            color: var(--text-color);
+        }
+
+        /* Statistics Section */
+        .stats-section {
+            padding: 80px 0;
+            background-color: var(--bg-color);
+            text-align: center;
+        }
+
+        .stats-section h2 {
+            margin-bottom: 50px;
+            font-size: 2.5rem;
+            color: var(--primary-color);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 40px 20px;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .stat-card h3 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .stat-card p {
+            font-size: 1.1rem;
+            line-height: 1.5;
+            margin: 0;
+            color: var(--text-color);
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+        }
+
+        /* Chart Section */
+        .chart-section {
+            padding: 80px 0;
+            background-color: var(--card-bg);
+        }
+
+        .chart-section h2 {
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--primary-color);
+            font-size: 2.2rem;
+        }
+
+        .chart-container {
+            background-color: var(--bg-color);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            height: 400px;
+        }
+
+        /* Quick Links Section */
+        .quick-links {
+            padding: 80px 0;
+            background-color: var(--bg-color);
+        }
+
+        .quick-links h2 {
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--primary-color);
+            font-size: 2.2rem;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .card-body {
+            padding: 30px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .card-title {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+
+        .card-text {
+            flex-grow: 1;
+            margin-bottom: 25px;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: var(--secondary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            border: none;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            align-self: center;
+            width: auto;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--footer-bg);
+            color: var(--footer-text);
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            color: var(--accent-color);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .footer-section h4 {
+            color: var(--accent-color);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .footer-section p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul li a {
+            color: var(--footer-text);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section ul li a:hover {
+            color: var(--accent-color);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+            
+            .nav-menu {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: var(--header-bg);
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+                padding: 20px;
+            }
+            
+            .nav-menu.active {
+                display: flex;
+            }
+            
+            .carousel-caption h1 {
+                font-size: 2rem;
+            }
+            
+            .carousel-caption p {
+                font-size: 1rem;
+            }
+            
+            .stats-grid, .cards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Splash Screen -->
+    <div id="splash-screen">
+        <div class="splash-logo">
+            <i class="fas fa-seedling"></i>
+        </div>
+        <div class="splash-text">Nabat Jordan</div>
+        <div class="splash-subtext">Advancing Food Security Through Sustainable Agriculture</div>
+        <div class="loading-bar">
+            <div class="loading-progress"></div>
+        </div>
+    </div>
+
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress-container">
+        <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html">
+                    <img src="assets/logo2_processed.png" alt="Nabat Jordan" class="logo-image">
+                </a>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="agriculture.html" class="nav-link">Agriculture Types</a>
+                <a href="irrigation.html" class="nav-link">Irrigation Systems</a>
+                <a href="crops.html" class="nav-link ">Crops</a>
+                <a href="plants.html" class="nav-link">Plants</a>
+                <a href="vertical-farming.html" class="nav-link">Vertical Farming</a>
+                <a href="diseases.html" class="nav-link ">Plant Diseases</a>
+                <a href="about.html" class="nav-link">About US</a>
+                <button class="theme-toggle" id="themeToggle">🌓</button>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Image Carousel -->
+    <section class="carousel-section">
+        <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+            </div>
+            <div class="carousel-inner">
+                <div class="carousel-item active" data-bs-interval="5000">
+                    <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="d-block w-100" alt="Jordanian Agriculture">
+                    <div class="carousel-caption">
+                        <h1>Nabat Jordan - Food Security</h1>
+                        <p>Welcome to Nabat Jordan portal. Explore agriculture, irrigation systems, crops, plants, and vertical farming practices in Jordan.</p>
+                    </div>
+                </div>
+                <div class="carousel-item" data-bs-interval="5000">
+                    <img src="assets/main11.png" alt="Sustainable Agriculture in Jordan">
+                    <div class="carousel-caption">
+                        <h1>Sustainable Agriculture</h1>
+                        <p>Discover innovative farming techniques that help Jordan overcome water scarcity and limited arable land.</p>
+                    </div>
+                </div>
+                <div class="carousel-item" data-bs-interval="5000">
+                    <img src="assets/main2.jpg" alt="Jordanian Crops and Plants">
+                    <div class="carousel-caption">
+                        <h1>Diverse Crops & Plants</h1>
+                        <p>Explore Jordan's agricultural biodiversity from staple crops to rare endemic species.</p>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Hero Section After Carousel -->
+    <section class="hero-after-carousel">
+        <div class="container">
+            <h2>Advancing Food Security in Jordan</h2>
+            <p>Jordan faces unique agricultural challenges due to its arid climate and limited water resources. Nabat Jordan provides comprehensive information on how Jordan is innovating in agriculture to ensure food security for its population.</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <section class="stats-section">
+            <div class="container">
+                <h2>Key Statistics</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">👨‍🌾</div>
+                        <h3>4%</h3>
+                        <p>Agriculture employs ~4% of Jordan's workforce</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🌾</div>
+                        <h3>5+</h3>
+                        <p>Main crops cultivated including wheat, barley, olives, and tomatoes</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">💧</div>
+                        <h3>90%</h3>
+                        <p>Water scarcity affects 90% of agriculture in Jordan</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📈</div>
+                        <h3>22%</h3>
+                        <p>Growth in agricultural productivity through modern techniques</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="chart-section">
+            <div class="container">
+                <h2>Agriculture Overview</h2>
+                <div class="chart-container">
+                    <canvas id="homeChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section class="quick-links">
+            <div class="container">
+                <h2>Explore More</h2>
+                <div class="cards-grid">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="card-icon">🌱</div>
+                            <h5 class="card-title">Agriculture Types</h5>
+                            <p class="card-text">Discover the diverse farming methods used across Jordan, from traditional rainfed agriculture to modern greenhouse systems.</p>
+                            <a href="agriculture.html" class="btn">Explore Agriculture</a>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="card-icon">💧</div>
+                            <h5 class="card-title">Irrigation Systems</h5>
+                            <p class="card-text">Learn about Jordan's innovative water management techniques that sustain agriculture in arid conditions.</p>
+                            <a href="irrigation.html" class="btn">View Systems</a>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="card-icon">🌾</div>
+                            <h5 class="card-title">Crops</h5>
+                            <p class="card-text">Explore Jordan's agricultural produce, from staple crops like wheat and olives to rare varieties with unique adaptations.</p>
+                            <a href="crops.html" class="btn">Browse Crops</a>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="card-icon">🌿</div>
+                            <h5 class="card-title">Plants</h5>
+                            <p class="card-text">Discover Jordan's native flora, including common agricultural plants and rare endemic species requiring conservation.</p>
+                            <a href="plants.html" class="btn">View Plants</a>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="card-icon">🏢</div>
+                            <h5 class="card-title">Vertical Farming</h5>
+                            <p class="card-text">Explore innovative vertical farming solutions that address Jordan's limited arable land and water scarcity challenges.</p>
+                            <a href="vertical-farming.html" class="btn">Learn More</a>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="card-icon">🛡️</div>
+                            <h5 class="card-title">Plant Diseases</h5>
+                            <p class="card-text">Identify common agricultural diseases in Jordan and learn effective prevention and management strategies.</p>
+                            <a href="diseases.html" class="btn">Get Info</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Nabat Jordan</h3>
+                    <p>Advancing agricultural innovation and food security in Jordan through research, education, and sustainable practices.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="agriculture.html">Agriculture Types</a></li>
+                        <li><a href="irrigation.html">Irrigation Systems</a></li>
+                        <li><a href="crops.html">Crops</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="plants.html">Plants</a></li>
+                        <li><a href="vertical-farming.html">Vertical Farming</a></li>
+                        <li><a href="diseases.html">Plant Diseases</a></li>
+                        <li><a href="#">Research Papers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Us</h4>
+                    <p>Email: info@nabat.jo</p>
+                    <p>Phone: +962 6 123 4567</p>
+                    <p>Address: Amman, Jordan</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Nabat Jordan. All rights reserved. | Promoting Sustainable Agriculture</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // DOM Elements
+        const themeToggle = document.getElementById('themeToggle');
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+        const scrollProgressBar = document.getElementById('scrollProgressBar');
+
+        // Theme Toggle
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            
+            // Update toggle button text
+            themeToggle.textContent = newTheme === 'dark' ? '🌞' : '🌓';
+        }
+
+        // Initialize theme from localStorage
+        function initTheme() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            themeToggle.textContent = savedTheme === 'dark' ? '🌞' : '🌓';
+        }
+
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        }
+
+        // Scroll Progress Bar
+        function updateScrollProgress() {
+            const windowHeight = window.innerHeight;
+            const documentHeight = document.documentElement.scrollHeight - windowHeight;
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            
+            const scrollPercentage = (scrollTop / documentHeight) * 100;
+            scrollProgressBar.style.width = scrollPercentage + '%';
+        }
+
+        // Close mobile menu when clicking on a link
+        function closeMenuOnLinkClick() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    hamburger.classList.remove('active');
+                    navMenu.classList.remove('active');
+                });
+            });
+        }
+
+        // Splash Screen Functionality
+        function initSplashScreen() {
+            const splashScreen = document.getElementById('splash-screen');
+            const mainContent = document.querySelector('.main-content');
+            setTimeout(function() {
+                splashScreen.style.opacity = '0';
+                splashScreen.style.visibility = 'hidden';
+                mainContent.classList.add('loaded');
+                setTimeout(function() { splashScreen.style.display = 'none'; }, 800);
+            }, 3000);
+        }
+
+        // Initialize Chart
+        function initChart() {
+            const homeCtx = document.getElementById('homeChart').getContext('2d');
+            const homeChart = new Chart(homeCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Wheat', 'Barley', 'Olives', 'Tomatoes', 'Citrus', 'Vegetables'],
+                    datasets: [{
+                        label: 'Production (1000 tons)',
+                        data: [65, 32, 120, 85, 45, 55],
+                        backgroundColor: [
+                            'rgba(0, 153, 117, 0.7)',
+                            'rgba(88, 179, 104, 0.7)',
+                            'rgba(217, 216, 114, 0.7)',
+                            'rgba(69, 77, 102, 0.7)',
+                            'rgba(0, 153, 117, 0.5)',
+                            'rgba(88, 179, 104, 0.5)'
+                        ],
+                        borderColor: [
+                            'rgb(0, 153, 117)',
+                            'rgb(88, 179, 104)',
+                            'rgb(217, 216, 114)',
+                            'rgb(69, 77, 102)',
+                            'rgb(0, 153, 117)',
+                            'rgb(88, 179, 104)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Major Crop Production in Jordan'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Production (1000 tons)'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Event Listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            initTheme();
+            closeMenuOnLinkClick();
+            initSplashScreen();
+            initChart();
+            
+            themeToggle.addEventListener('click', toggleTheme);
+            hamburger.addEventListener('click', toggleMenu);
+            window.addEventListener('scroll', updateScrollProgress);
+        });
+    </script>
+    </script>
+    <script type="text/javascript">window.$crisp=[];window.CRISP_WEBSITE_ID="a7f5a30d-a7a5-474a-a213-ec8379b4a236";(function(){d=document;s=d.createElement("script");s.src="https://client.crisp.chat/l.js";s.async=1;d.getElementsByTagName("head")[0].appendChild(s);})();</script>
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plants - Food Security in Jordan</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        /* Additional CSS for the logo image */
+        .logo-image {
+            height: 85px; /* Adjust based on your logo dimensions */
+            width: auto;
+            max-width: 150px; /* Prevent logo from being too wide */
+            transition: transform 0.3s ease;
+        }
+        
+        .logo-image:hover {
+            transform: scale(1.05);
+        }
+        
+        /* Ensure proper alignment in the navbar */
+        .nav-logo a {
+            display: flex;
+            align-items: center;
+            height: 100%;
+        }
+        
+        /* FIXED: Green styling for page header with higher specificity */
+        .main-content .page-header {
+            padding: 100px 0 50px;
+            text-align: center;
+            background: linear-gradient(rgba(255,255,255,0.9), rgba(255,255,255,0.9)), url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            margin-bottom: 30px;
+        }
+
+        .main-content .page-header h1 {
+            color: #2e7d32 !important; /* Green color with !important to override other styles */
+            margin-bottom: 20px;
+            font-size: 2.8rem;
+            font-weight: 700;
+        }
+
+        .main-content .page-header p {
+            color: #388e3c !important; /* Slightly lighter green with !important */
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .content-section, .info-section {
+            padding: 60px 0;
+        }
+
+        /* Additional styling for section headers */
+        .section-header {
+            color: #2e7d32;
+            border-left: 4px solid #2e7d32;
+            padding-left: 15px;
+            margin: 30px 0 20px;
+        }
+        
+        /* Mobile responsiveness */
+        @media (max-width: 768px) {
+            .logo-image {
+                height: 35px; /* Slightly smaller on mobile */
+                max-width: 130px;
+            }
+            
+            .main-content .page-header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .main-content .page-header p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="scroll-progress-container">
+        <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+    </div>
+
+   <nav class="navbar">
+    <div class="nav-container">
+        <div class="nav-logo">
+            <a href="index.html">
+                <img src="assets/logo2_processed.png" alt="Nabat Jordan" class="logo-image">
+            </a>
+        </div>
+        <div class="nav-menu" id="navMenu">
+            <a href="index.html" class="nav-link ">Home</a>
+            <a href="agriculture.html" class="nav-link">Agriculture Types</a>
+            <a href="irrigation.html" class="nav-link">Irrigation Systems</a>
+            <a href="crops.html" class="nav-link ">Crops</a>
+            <a href="plants.html" class="nav-link active">Plants</a>
+            <a href="vertical-farming.html" class="nav-link">Vertical Farming</a>
+            <a href="diseases.html" class="nav-link  ">Plant Diseases</a>
+            <a href="about.html" class="nav-link">About US</a>
+            <button class="theme-toggle" id="themeToggle">🌓</button>
+        </div>
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+</nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <section class="page-header">
+            <div class="container">
+                <h1>Available and Rare Plants in Jordan</h1>
+                <p>Explore Jordan's diverse flora, from common agricultural plants to rare endemic species.</p>
+            </div>
+        </section>
+
+        <section class="stats-section">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-seedling" style="font-size: 2rem; color: #4CAF50;"></i>
+                        <div class="stat-value">2,500+</div>
+                        <div class="stat-label">Plant Species in Jordan</div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-leaf" style="font-size: 2rem; color: #4CAF50;"></i>
+                        <div class="stat-value">100+</div>
+                        <div class="stat-label">Endemic Plant Species</div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-exclamation-triangle" style="font-size: 2rem; color: #4CAF50;"></i>
+                        <div class="stat-value">50+</div>
+                        <div class="stat-label">Threatened Species</div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-mountain" style="font-size: 2rem; color: #4CAF50;"></i>
+                        <div class="stat-value">8</div>
+                        <div class="stat-label">Protected Nature Reserves</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="search-filter">
+            <div class="container">
+                <div class="filter-controls">
+                    <input type="text" id="searchInput" placeholder="Search plants...">
+                    <select id="typeFilter">
+                        <option value="all">All Types</option>
+                        <option value="tree">Trees</option>
+                        <option value="shrub">Shrubs</option>
+                        <option value="herb">Herbs</option>
+                        <option value="grass">Grasses</option>
+                    </select>
+                    <select id="rarityFilter">
+                        <option value="all">All Rarities</option>
+                        <option value="common">Common</option>
+                        <option value="rare">Rare</option>
+                        <option value="endemic">Endemic</option>
+                    </select>
+                    <button id="resetFilters" class="btn-secondary">Reset Filters</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="plants-section">
+            <div class="container">
+                <div id="plantsContainer" class="plants-grid">
+                    <!-- Plants will be loaded here by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <section class="chart-section">
+            <div class="container">
+                <h2>Plant Distribution in Jordan</h2>
+                <div class="chart-container">
+                    <canvas id="plantsChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section class="info-section">
+            <div class="container">
+                <h2>Conservation Efforts</h2>
+                <div class="conservation-content">
+                    <p>Jordan is home to several unique plant species that require special conservation efforts due to habitat loss and climate change.</p>
+                    
+                    <div class="conservation-grid">
+                        <div class="conservation-card">
+                            <i class="fas fa-tree" style="font-size: 2rem; color: #4CAF50; margin-bottom: 15px;"></i>
+                            <h3>Protected Areas</h3>
+                            <p>Designated nature reserves help preserve native plant species and their habitats</p>
+                        </div>
+                        <div class="conservation-card">
+                            <i class="fas fa-seedling" style="font-size: 2rem; color: #4CAF50; margin-bottom: 15px;"></i>
+                            <h3>Seed Banks</h3>
+                            <p>Collections of native seeds ensure genetic diversity for future generations</p>
+                        </div>
+                        <div class="conservation-card">
+                            <i class="fas fa-users" style="font-size: 2rem; color: #4CAF50; margin-bottom: 15px;"></i>
+                            <h3>Community Involvement</h3>
+                            <p>Local communities participate in conservation through education and sustainable practices</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Nabat Jordan</h3>
+                    <p>Advancing agricultural innovation and food security in Jordan through research, education, and sustainable practices.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="agriculture.html">Agriculture Types</a></li>
+                        <li><a href="irrigation.html">Irrigation Systems</a></li>
+                        <li><a href="crops.html">Crops</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="plants.html">Plants</a></li>
+                        <li><a href="vertical-farming.html">Vertical Farming</a></li>
+                        <li><a href="diseases.html">Plant Diseases</a></li>
+                        <li><a href="#">Research Papers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Us</h4>
+                    <p>Email: info@nabat.jo</p>
+                    <p>Phone: +962 6 123 4567</p>
+                    <p>Address: Amman, Jordan</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Nabat Jordan. All rights reserved. | Promoting Sustainable Agriculture</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/filter.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/charts.js"></script>
+    <script type="text/javascript">window.$crisp=[];window.CRISP_WEBSITE_ID="a7f5a30d-a7a5-474a-a213-ec8379b4a236";(function(){d=document;s=d.createElement("script");s.src="https://client.crisp.chat/l.js";s.async=1;d.getElementsByTagName("head")[0].appendChild(s);})();</script>
+</body>
+</html>

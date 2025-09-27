@@ -1,0 +1,52 @@
+[
+  {
+    "id": 1,
+    "name": "Jordanian Oak",
+    "type": "tree",
+    "rarity": "common",
+    "image": "assets/oka.png",
+    "description": "A resilient oak species native to Jordan's highlands, important for soil conservation.",
+    "habitat": "Northern Highlands",
+    "status": "Stable"
+  },
+  {
+    "id": 2,
+    "name": "Black Iris",
+    "type": "herb",
+    "rarity": "rare",
+    "image": "assets/iris.jpeg",
+    "description": "Jordan's national flower, known for its striking dark purple petals.",
+    "habitat": "Mountainous Regions",
+    "status": "Protected"
+  },
+  {
+    "id": 3,
+    "name": "Salt Cedar",
+    "type": "tree",
+    "rarity": "common",
+    "image": "assets/salt.png",
+    "description": "Drought-resistant tree commonly found in Jordan's arid valleys.",
+    "habitat": "Jordan Valley",
+    "status": "Abundant"
+  },
+  {
+    "id": 4,
+    "name": "Wild Thyme",
+    "type": "herb",
+    "rarity": "common",
+    "image": "assets/wildTheme.png",
+    "description": "Aromatic herb used in traditional Jordanian cuisine and medicine.",
+    "habitat": "Various Regions",
+    "status": "Stable"
+  },
+  {
+    "id": 5,
+    "name": "Desert Hyacinth",
+    "type": "herb",
+    "rarity": "rare",
+    "image": "assets/desert.png",
+    "description": "Rare desert flower that blooms briefly after rainfall.",
+    "habitat": "Eastern Desert",
+    "status": "Vulnerable"
+  }
+]
